@@ -39,7 +39,7 @@ void main() {
     await tester.pumpWidget(
       MaterialApp(
         home: OidcExampleView(
-          viewModel: OidcExampleViewModel(
+          createViewModel: () => OidcExampleViewModel(
             configuration: configuration,
             sessionManager: manager,
             platformSupported: true,

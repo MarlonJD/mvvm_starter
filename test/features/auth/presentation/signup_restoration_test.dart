@@ -1,6 +1,5 @@
 import "package:flutter/material.dart";
 import "package:flutter_test/flutter_test.dart";
-import "package:mvvm_starter/features/auth/data/auth_repository.dart";
 import "package:mvvm_starter/features/auth/presentation/signup_view.dart";
 import "package:mvvm_starter/features/auth/presentation/signup_view_model.dart";
 
@@ -14,7 +13,10 @@ void main() {
     await tester.pumpWidget(
       MaterialApp(
         restorationScopeId: "test_app",
-        home: _SignupRestorationHost(repository: harness.repository),
+        home: SignupView(
+          createViewModel: () =>
+              SignupViewModel(authRepository: harness.repository),
+        ),
       ),
     );
 
@@ -26,24 +28,4 @@ void main() {
     final field = tester.widget<TextFormField>(find.byKey(signupNameFieldKey));
     expect(field.controller?.text, "alice");
   });
-}
-
-final class _SignupRestorationHost extends StatefulWidget {
-  const _SignupRestorationHost({required this.repository});
-
-  final AuthRepository repository;
-
-  @override
-  State<_SignupRestorationHost> createState() => _SignupRestorationHostState();
-}
-
-final class _SignupRestorationHostState extends State<_SignupRestorationHost> {
-  late final SignupViewModel viewModel = SignupViewModel(
-    authRepository: widget.repository,
-  );
-
-  @override
-  Widget build(BuildContext context) {
-    return SignupView(viewModel: viewModel);
-  }
 }

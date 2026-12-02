@@ -12,17 +12,17 @@ import "package:mvvm_starter/features/network_examples/presentation/network_exam
 /// Network examples screen.
 final class NetworkExamplesView extends StatefulWidget {
   /// Creates a network examples screen.
-  const NetworkExamplesView({required this.viewModel, super.key});
+  const NetworkExamplesView({required this.createViewModel, super.key});
 
-  /// ViewModel for this screen.
-  final NetworkExamplesViewModel viewModel;
+  /// Creates the ViewModel owned by this screen.
+  final NetworkExamplesViewModel Function() createViewModel;
 
   @override
   State<NetworkExamplesView> createState() => _NetworkExamplesViewState();
 }
 
 final class _NetworkExamplesViewState extends State<NetworkExamplesView> {
-  NetworkExamplesViewModel get viewModel => widget.viewModel;
+  late final NetworkExamplesViewModel viewModel = widget.createViewModel();
 
   @override
   void initState() {

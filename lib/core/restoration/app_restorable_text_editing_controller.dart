@@ -16,12 +16,18 @@ final class AppRestorableTextEditingController
     if (isRegistered) {
       return super.value;
     }
-    return _unregisteredController ??= createDefaultValue();
+    return _unregisteredController ??= super.createDefaultValue();
   }
 
   @override
+  TextEditingController createDefaultValue() =>
+      _unregisteredController ?? super.createDefaultValue();
+
+  @override
   void initWithValue(TextEditingController value) {
-    _unregisteredController?.dispose();
+    if (!identical(value, _unregisteredController)) {
+      _unregisteredController?.dispose();
+    }
     _unregisteredController = null;
     super.initWithValue(value);
   }

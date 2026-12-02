@@ -1,4 +1,5 @@
 import "package:flutter/foundation.dart";
+import "package:flutter/widgets.dart" show TextEditingController;
 import "package:mvvm_starter/core/errors/app_error.dart";
 import "package:mvvm_starter/core/restoration/app_restorable_text_editing_controller.dart";
 import "package:mvvm_starter/core/restoration/restorable_view_model.dart";
@@ -15,9 +16,10 @@ final class SignupViewModel implements RestorableViewModel {
 
   final AuthRepository _authRepository;
 
-  /// Restorable name field controller.
-  final AppRestorableTextEditingController nameController =
-      AppRestorableTextEditingController();
+  final _name = AppRestorableTextEditingController();
+
+  /// Controller shared by the form and its command.
+  TextEditingController get nameController => _name.value;
 
   final ValueNotifier<UiState<User>> _state = ValueNotifier<UiState<User>>(
     const UiState.idle(),
@@ -31,7 +33,7 @@ final class SignupViewModel implements RestorableViewModel {
   /// Creates a user from the current name field.
   Future<Result<User>> createUser() async {
     final generation = ++_operationGeneration;
-    final name = nameController.value.text.trim();
+    final name = nameController.text.trim();
     if (name.isEmpty) {
       const error = AppError.validation("auth.nameRequired");
       if (_canPublish(generation)) {
@@ -50,6 +52,7 @@ final class SignupViewModel implements RestorableViewModel {
     final user = result.valueOrNull;
     final error = result.errorOrNull;
     if (user != null) {
+      nameController.clear();
       _state.value = UiState.success(user);
     } else if (error != null) {
       _state.value = UiState.failure(error);
@@ -59,7 +62,7 @@ final class SignupViewModel implements RestorableViewModel {
 
   @override
   void registerRestorableProperties(RestorationRegistrar registrar) {
-    registrar.register(nameController, "name");
+    registrar.register(_name, "name");
   }
 
   @override
@@ -69,7 +72,7 @@ final class SignupViewModel implements RestorableViewModel {
     }
     _disposed = true;
     _operationGeneration += 1;
-    nameController.dispose();
+    _name.dispose();
     _state.dispose();
   }
 

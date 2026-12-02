@@ -16,24 +16,26 @@ const signupButtonKey = Key("signup-button");
 /// Signup screen.
 final class SignupView extends StatefulWidget {
   /// Creates a signup screen.
-  const SignupView({required this.viewModel, super.key});
+  const SignupView({required this.createViewModel, super.key});
 
-  /// ViewModel for this screen.
-  final SignupViewModel viewModel;
+  /// Creates the ViewModel owned by this screen.
+  final SignupViewModel Function() createViewModel;
 
   @override
   State<SignupView> createState() => _SignupViewState();
 }
 
 final class _SignupViewState extends State<SignupView> with RestorationMixin {
-  SignupViewModel get viewModel => widget.viewModel;
+  late final SignupViewModel viewModel = widget.createViewModel();
 
   @override
-  String? get restorationId => "signup_view";
+  String get restorationId => "signup_view";
 
   @override
   void restoreState(RestorationBucket? oldBucket, bool initialRestore) {
-    viewModel.registerRestorableProperties(MixinRestorationRegistrar(this));
+    viewModel.registerRestorableProperties(
+      RestorationRegistrar(registerForRestoration),
+    );
   }
 
   @override
@@ -62,7 +64,7 @@ final class _SignupViewState extends State<SignupView> with RestorationMixin {
             children: [
               TextFormField(
                 key: signupNameFieldKey,
-                controller: viewModel.nameController.value,
+                controller: viewModel.nameController,
                 decoration: InputDecoration(labelText: "auth.name.label".tr()),
                 textInputAction: TextInputAction.done,
                 onFieldSubmitted: (_) => _createUser(context),
@@ -104,7 +106,6 @@ final class _SignupViewState extends State<SignupView> with RestorationMixin {
       _showSnackBar(context, error);
       return;
     }
-    viewModel.nameController.value.clear();
     context.goNamed(AppRoute.home.name);
   }
 

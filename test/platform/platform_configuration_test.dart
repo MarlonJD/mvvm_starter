@@ -7,6 +7,20 @@ const _sqliteSha256 =
     "cfab48c6bbb718552ec19bc4f1365e19185311b72e4739cc19ef7333758304d3";
 
 void main() {
+  test("the iOS Flutter view controller has a restoration identifier", () {
+    final storyboard = File(
+      "ios/Runner/Base.lproj/Main.storyboard",
+    ).readAsStringSync();
+    final controller = RegExp(
+      r'<viewController\b[^>]*\bcustomClass="FlutterViewController"[^>]*>',
+    ).firstMatch(storyboard);
+    expect(controller, isNotNull);
+    expect(
+      controller!.group(0),
+      matches(RegExp(r'\brestorationIdentifier="[^"]+"')),
+    );
+  });
+
   test("Android release networking permission is configured", () {
     final root = Directory.current;
     final androidManifest = File(

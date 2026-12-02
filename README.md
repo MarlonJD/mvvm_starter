@@ -149,8 +149,11 @@ new database and strands existing user data. A new product fork may choose a
 different filename only before release, or after implementing and testing an
 explicit file migration.
 
-Flutter restoration is only for ephemeral UI state such as login/signup text.
-Tokens, users, sessions, settings, and domain records do not belong there.
+Login and Signup each keep one name draft in their ViewModel. Back preserves
+the underlying route's draft. Flutter restoration recreates the route stack
+and both drafts after the OS reclaims the app. Popping a form discards its
+draft. Follow the [restorable screen example](docs/agent-harness/design-docs/restorable-mvvm.md)
+when adding a feature. Drift owns durable data and secure storage owns tokens.
 
 ## Generated Files
 

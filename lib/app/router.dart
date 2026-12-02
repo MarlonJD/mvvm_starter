@@ -30,6 +30,7 @@ final class RouterService {
   final AppRouteWidgetBuilder _debugDatabaseBuilder;
 
   late final GoRouter _router = GoRouter(
+    restorationScopeId: "app_router",
     initialLocation: AppRoute.home.path,
     refreshListenable: _authRepository.activeUser,
     routes: [

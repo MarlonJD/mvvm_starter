@@ -101,9 +101,10 @@ establish production readiness.
 
 ### Restoration
 
-- Use widget tests with `tester.restartAndRestore()` for pages that register
-  restorable ViewModel properties.
-- Do not use restoration tests to prove domain persistence.
+- Test each field with `tester.restartAndRestore()`. Test the journey through
+  the production router with distinct drafts on each route. Check Back,
+  reopening a popped form, and restoring the serialized snapshot with a fresh
+  app and router. See the [auth route tests](../../test/app/auth_route_restoration_test.dart).
 
 ## Verification Labels
 

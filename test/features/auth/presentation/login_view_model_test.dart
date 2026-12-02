@@ -32,7 +32,7 @@ void main() {
   });
 
   test("empty name returns validation failure", () async {
-    viewModel.nameController.value.text = " ";
+    viewModel.nameController.text = " ";
 
     final result = await viewModel.login();
 
@@ -41,17 +41,18 @@ void main() {
   });
 
   test("unknown name returns not found failure", () async {
-    viewModel.nameController.value.text = "missing";
+    viewModel.nameController.text = "missing";
 
     final result = await viewModel.login();
 
     expect(result.errorOrNull?.type, AppErrorType.notFound);
+    expect(viewModel.nameController.text, "missing");
   });
 
   test("dispose before login completes does not publish", () async {
     final delayedRepository = _DelayedAuthRepository();
     final delayedViewModel = LoginViewModel(authRepository: delayedRepository);
-    delayedViewModel.nameController.value.text = "alice";
+    delayedViewModel.nameController.text = "alice";
 
     final operation = delayedViewModel.login();
     delayedViewModel.dispose();

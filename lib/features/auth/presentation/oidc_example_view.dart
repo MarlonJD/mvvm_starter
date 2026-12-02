@@ -9,22 +9,24 @@ import "package:mvvm_starter/features/auth/presentation/oidc_example_view_model.
 /// Native OIDC example screen that never renders raw tokens.
 final class OidcExampleView extends StatefulWidget {
   /// Creates an OIDC example view.
-  const OidcExampleView({required this.viewModel, super.key});
+  const OidcExampleView({required this.createViewModel, super.key});
 
-  /// ViewModel for this screen.
-  final OidcExampleViewModel viewModel;
+  /// Creates the ViewModel owned by this screen.
+  final OidcExampleViewModel Function() createViewModel;
 
   @override
   State<OidcExampleView> createState() => _OidcExampleViewState();
 }
 
 final class _OidcExampleViewState extends State<OidcExampleView> {
+  late final OidcExampleViewModel viewModel = widget.createViewModel();
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(title: Text("auth.oidc.title".tr())),
       body: ValueListenableBuilder<OidcExampleState>(
-        valueListenable: widget.viewModel.state,
+        valueListenable: viewModel.state,
         builder: (context, state, child) {
           final busy = switch (state.status) {
             OidcExampleStatus.signingIn ||
@@ -64,17 +66,17 @@ final class _OidcExampleViewState extends State<OidcExampleView> {
                   const SizedBox(height: 24),
                   if (canUseProvider && !signedIn && !busy)
                     FilledButton(
-                      onPressed: () => unawaited(widget.viewModel.signIn()),
+                      onPressed: () => unawaited(viewModel.signIn()),
                       child: Text("auth.oidc.signIn".tr()),
                     ),
                   if (signedIn && !busy) ...[
                     FilledButton.tonal(
-                      onPressed: () => unawaited(widget.viewModel.refresh()),
+                      onPressed: () => unawaited(viewModel.refresh()),
                       child: Text("auth.oidc.refresh".tr()),
                     ),
                     const SizedBox(height: 8),
                     TextButton(
-                      onPressed: () => unawaited(widget.viewModel.logout()),
+                      onPressed: () => unawaited(viewModel.logout()),
                       child: Text("auth.oidc.logout".tr()),
                     ),
                   ],
@@ -96,7 +98,7 @@ final class _OidcExampleViewState extends State<OidcExampleView> {
 
   @override
   void dispose() {
-    widget.viewModel.dispose();
+    viewModel.dispose();
     super.dispose();
   }
 }

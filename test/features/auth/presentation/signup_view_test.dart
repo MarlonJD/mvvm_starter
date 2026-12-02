@@ -15,7 +15,8 @@ void main() {
     await tester.pumpWidget(
       MaterialApp(
         home: SignupView(
-          viewModel: SignupViewModel(authRepository: harness.repository),
+          createViewModel: () =>
+              SignupViewModel(authRepository: harness.repository),
         ),
       ),
     );

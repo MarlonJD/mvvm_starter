@@ -16,24 +16,26 @@ const loginButtonKey = Key("login-button");
 /// Login screen.
 final class LoginView extends StatefulWidget {
   /// Creates a login screen.
-  const LoginView({required this.viewModel, super.key});
+  const LoginView({required this.createViewModel, super.key});
 
-  /// ViewModel for this screen.
-  final LoginViewModel viewModel;
+  /// Creates the ViewModel owned by this screen.
+  final LoginViewModel Function() createViewModel;
 
   @override
   State<LoginView> createState() => _LoginViewState();
 }
 
 final class _LoginViewState extends State<LoginView> with RestorationMixin {
-  LoginViewModel get viewModel => widget.viewModel;
+  late final LoginViewModel viewModel = widget.createViewModel();
 
   @override
-  String? get restorationId => "login_view";
+  String get restorationId => "login_view";
 
   @override
   void restoreState(RestorationBucket? oldBucket, bool initialRestore) {
-    viewModel.registerRestorableProperties(MixinRestorationRegistrar(this));
+    viewModel.registerRestorableProperties(
+      RestorationRegistrar(registerForRestoration),
+    );
   }
 
   @override
@@ -62,7 +64,7 @@ final class _LoginViewState extends State<LoginView> with RestorationMixin {
             children: [
               TextFormField(
                 key: loginNameFieldKey,
-                controller: viewModel.nameController.value,
+                controller: viewModel.nameController,
                 decoration: InputDecoration(labelText: "auth.name.label".tr()),
                 textInputAction: TextInputAction.done,
                 onFieldSubmitted: (_) => _login(context),
@@ -108,7 +110,6 @@ final class _LoginViewState extends State<LoginView> with RestorationMixin {
       _showSnackBar(context, error);
       return;
     }
-    viewModel.nameController.value.clear();
     context.goNamed(AppRoute.home.name);
   }
 

@@ -48,6 +48,7 @@ Deep context lives under `docs/agent-harness/`.
 - Put domain behavior and persistence policy in repositories/services.
 - Access external systems through typed data sources and abstractions.
 - Register shared runtime dependencies in `lib/app/di.dart`.
+- Give screens that own state a ViewModel factory. Follow the [restorable Login example](docs/agent-harness/design-docs/restorable-mvvm.md) for field ownership and route tests.
 - Keep routing changes centralized in `lib/app/router.dart` and
   `lib/app/routes.dart`.
 - Keep Drift out of Views and ViewModels; keep GetIt calls in `lib/app/`.

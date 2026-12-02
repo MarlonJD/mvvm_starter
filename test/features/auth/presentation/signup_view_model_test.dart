@@ -32,7 +32,7 @@ void main() {
   });
 
   test("empty name returns validation failure", () async {
-    viewModel.nameController.value.text = "";
+    viewModel.nameController.text = "";
 
     final result = await viewModel.createUser();
 
@@ -40,17 +40,18 @@ void main() {
   });
 
   test("admin display name creates an ordinary local user", () async {
-    viewModel.nameController.value.text = "admin";
+    viewModel.nameController.text = "admin";
 
     final result = await viewModel.createUser();
 
     expect(result.valueOrNull?.name, "admin");
+    expect(viewModel.nameController.text, isEmpty);
   });
 
   test("dispose before signup completes does not publish", () async {
     final delayedRepository = _DelayedAuthRepository();
     final delayedViewModel = SignupViewModel(authRepository: delayedRepository);
-    delayedViewModel.nameController.value.text = "alice";
+    delayedViewModel.nameController.text = "alice";
 
     final operation = delayedViewModel.createUser();
     delayedViewModel.dispose();

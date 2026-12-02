@@ -19,7 +19,7 @@ void main() {
     );
 
     await tester.pumpWidget(
-      MaterialApp(home: NetworkExamplesView(viewModel: viewModel)),
+      MaterialApp(home: NetworkExamplesView(createViewModel: () => viewModel)),
     );
     await tester.pumpAndSettle();
 
@@ -47,7 +47,7 @@ void main() {
     );
 
     await tester.pumpWidget(
-      MaterialApp(home: NetworkExamplesView(viewModel: viewModel)),
+      MaterialApp(home: NetworkExamplesView(createViewModel: () => viewModel)),
     );
     await tester.pumpAndSettle();
 
@@ -64,7 +64,7 @@ void main() {
     final viewModel = NetworkExamplesViewModel(repository: repository);
 
     await tester.pumpWidget(
-      MaterialApp(home: NetworkExamplesView(viewModel: viewModel)),
+      MaterialApp(home: NetworkExamplesView(createViewModel: () => viewModel)),
     );
     await tester.pump();
 

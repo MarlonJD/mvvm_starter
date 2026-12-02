@@ -54,8 +54,9 @@ View -> ViewModel -> Repository -> RemoteDataSource -> typed transport -> API
 View -> ViewModel -> Repository -> LocalDataSource -> Drift/SQLite
 ```
 
-- Views may depend on Flutter, localization, route APIs, domain presentation
-  types, and their constructor-injected ViewModel.
+- Stateful screens receive a ViewModel factory from the app. Each mounted
+  screen creates one instance and disposes it on removal. The stateless Home
+  screen receives a shared ViewModel that forwards the repository's listenable.
 - ViewModels may depend on repositories and simple domain/result types.
 - Repositories own remote-only, persisted-read, scope, and error-mapping policy.
 - Remote data sources validate envelopes/DTOs and return domain models.
@@ -156,8 +157,9 @@ into `public`.
 The native filename remains `radlofa_app` for migration continuity. Renaming
 it without a tested file migration would strand existing user data.
 
-Restoration is only for ephemeral UI input. It must not contain domain records,
-sessions, tokens, repositories, or database types.
+Each restorable ViewModel owns and registers its temporary form fields. The
+app and router provide the enclosing restoration scopes. See the
+[form and route example](design-docs/restorable-mvvm.md).
 
 ## Async Lifecycle
 

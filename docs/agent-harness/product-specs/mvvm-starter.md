@@ -22,8 +22,8 @@ production authorization boundary.
 
 - Bootstrap initializes Flutter bindings, localization, dependency injection,
   local app session restoration, and secure OIDC restoration before rendering.
-- `lib/app/di.dart` composes shared dependencies and Views receive
-  constructor-injected ViewModels.
+- `lib/app/di.dart` composes shared dependencies and supplies ViewModel
+  factories to screens that own state.
 - go_router redirects protected routes from signed-out users and reacts to
   local session changes.
 - Drift schema v4 preserves legacy users, retains one deterministic valid
@@ -45,7 +45,9 @@ production authorization boundary.
   failure yields a warning without signing back in.
 - Async ViewModels cannot publish after disposal or let older work overwrite a
   newer generation.
-- Login/signup input restoration remains ephemeral UI state only.
+- Login and Signup preserve independent, unsubmitted name drafts when covered
+  by another route or restored after system termination. Popping a form ends
+  that draft. Returning to it as a new route shows an empty field.
 
 ## Supported Platforms
 

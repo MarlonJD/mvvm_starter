@@ -8,17 +8,17 @@ import "package:mvvm_starter/features/debug_database/presentation/database_debug
 /// Debug database screen.
 final class DatabaseDebugView extends StatefulWidget {
   /// Creates a debug database screen.
-  const DatabaseDebugView({required this.viewModel, super.key});
+  const DatabaseDebugView({required this.createViewModel, super.key});
 
-  /// ViewModel for this screen.
-  final DatabaseDebugViewModel viewModel;
+  /// Creates the ViewModel owned by this screen.
+  final DatabaseDebugViewModel Function() createViewModel;
 
   @override
   State<DatabaseDebugView> createState() => _DatabaseDebugViewState();
 }
 
 final class _DatabaseDebugViewState extends State<DatabaseDebugView> {
-  DatabaseDebugViewModel get viewModel => widget.viewModel;
+  late final DatabaseDebugViewModel viewModel = widget.createViewModel();
 
   @override
   void initState() {

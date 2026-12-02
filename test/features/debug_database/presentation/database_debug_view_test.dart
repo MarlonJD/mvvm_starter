@@ -19,7 +19,7 @@ void main() {
     );
 
     await tester.pumpWidget(
-      MaterialApp(home: DatabaseDebugView(viewModel: viewModel)),
+      MaterialApp(home: DatabaseDebugView(createViewModel: () => viewModel)),
     );
     await tester.pump();
 

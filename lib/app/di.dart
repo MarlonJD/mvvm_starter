@@ -91,7 +91,7 @@ void setupDependencies({AppDatabase? database}) {
         sessionManager: locator<OidcSessionManager>(),
       ),
     )
-    ..registerFactory<HomeViewModel>(
+    ..registerLazySingleton<HomeViewModel>(
       () => HomeViewModel(authRepository: locator<AuthRepository>()),
     )
     ..registerFactory<DatabaseDebugViewModel>(
@@ -139,16 +139,18 @@ void setupDependencies({AppDatabase? database}) {
         authRepository: locator<AuthRepository>(),
         homeBuilder: (context, state) =>
             HomeView(viewModel: locator<HomeViewModel>()),
-        networkExamplesBuilder: (context, state) =>
-            NetworkExamplesView(viewModel: locator<NetworkExamplesViewModel>()),
+        networkExamplesBuilder: (context, state) => NetworkExamplesView(
+          createViewModel: locator.get<NetworkExamplesViewModel>,
+        ),
         oidcExampleBuilder: (context, state) =>
-            OidcExampleView(viewModel: locator<OidcExampleViewModel>()),
+            OidcExampleView(createViewModel: locator.get<OidcExampleViewModel>),
         loginBuilder: (context, state) =>
-            LoginView(viewModel: locator<LoginViewModel>()),
+            LoginView(createViewModel: locator.get<LoginViewModel>),
         signupBuilder: (context, state) =>
-            SignupView(viewModel: locator<SignupViewModel>()),
-        debugDatabaseBuilder: (context, state) =>
-            DatabaseDebugView(viewModel: locator<DatabaseDebugViewModel>()),
+            SignupView(createViewModel: locator.get<SignupViewModel>),
+        debugDatabaseBuilder: (context, state) => DatabaseDebugView(
+          createViewModel: locator.get<DatabaseDebugViewModel>,
+        ),
       ),
       dispose: (routerService) => routerService.dispose(),
     );

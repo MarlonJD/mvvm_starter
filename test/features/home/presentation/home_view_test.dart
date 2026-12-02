@@ -36,19 +36,22 @@ void main() {
         viewModel: HomeViewModel(authRepository: harness.repository),
       ),
       networkExamplesBuilder: (context, state) => NetworkExamplesView(
-        viewModel: NetworkExamplesViewModel(
+        createViewModel: () => NetworkExamplesViewModel(
           repository: NetworkExamplesRepository.fake(),
         ),
       ),
       oidcExampleBuilder: (context, state) => const SizedBox.shrink(),
       loginBuilder: (context, state) => LoginView(
-        viewModel: LoginViewModel(authRepository: harness.repository),
+        createViewModel: () =>
+            LoginViewModel(authRepository: harness.repository),
       ),
       signupBuilder: (context, state) => SignupView(
-        viewModel: SignupViewModel(authRepository: harness.repository),
+        createViewModel: () =>
+            SignupViewModel(authRepository: harness.repository),
       ),
       debugDatabaseBuilder: (context, state) => DatabaseDebugView(
-        viewModel: DatabaseDebugViewModel(authRepository: harness.repository),
+        createViewModel: () =>
+            DatabaseDebugViewModel(authRepository: harness.repository),
       ),
     );
     addTearDown(routerService.dispose);
@@ -75,7 +78,7 @@ void main() {
     addTearDown(harness.dispose);
     final signupViewModel = SignupViewModel(authRepository: harness.repository);
     addTearDown(signupViewModel.dispose);
-    signupViewModel.nameController.value.text = "admin";
+    signupViewModel.nameController.text = "admin";
     await signupViewModel.createUser();
 
     final routerService = RouterService(
@@ -84,19 +87,22 @@ void main() {
         viewModel: HomeViewModel(authRepository: harness.repository),
       ),
       networkExamplesBuilder: (context, state) => NetworkExamplesView(
-        viewModel: NetworkExamplesViewModel(
+        createViewModel: () => NetworkExamplesViewModel(
           repository: NetworkExamplesRepository.fake(),
         ),
       ),
       oidcExampleBuilder: (context, state) => const SizedBox.shrink(),
       loginBuilder: (context, state) => LoginView(
-        viewModel: LoginViewModel(authRepository: harness.repository),
+        createViewModel: () =>
+            LoginViewModel(authRepository: harness.repository),
       ),
       signupBuilder: (context, state) => SignupView(
-        viewModel: SignupViewModel(authRepository: harness.repository),
+        createViewModel: () =>
+            SignupViewModel(authRepository: harness.repository),
       ),
       debugDatabaseBuilder: (context, state) => DatabaseDebugView(
-        viewModel: DatabaseDebugViewModel(authRepository: harness.repository),
+        createViewModel: () =>
+            DatabaseDebugViewModel(authRepository: harness.repository),
       ),
     );
     addTearDown(routerService.dispose);

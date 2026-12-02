@@ -15,7 +15,8 @@ void main() {
     await tester.pumpWidget(
       MaterialApp(
         home: LoginView(
-          viewModel: LoginViewModel(authRepository: harness.repository),
+          createViewModel: () =>
+              LoginViewModel(authRepository: harness.repository),
         ),
       ),
     );
@@ -33,7 +34,8 @@ void main() {
     await tester.pumpWidget(
       MaterialApp(
         home: LoginView(
-          viewModel: LoginViewModel(authRepository: harness.repository),
+          createViewModel: () =>
+              LoginViewModel(authRepository: harness.repository),
         ),
       ),
     );
